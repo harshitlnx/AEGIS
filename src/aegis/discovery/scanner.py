@@ -1,7 +1,7 @@
 import ipaddress
-
+from aegis.fingerprinting.vendor import VendorLookup
 from scapy.all import ARP, Ether, srp
-
+from aegis.fingerprinting.hostname import HostnameLookup
 from aegis.discovery.models import Device
 
 
@@ -46,10 +46,13 @@ def discover_devices(
     devices = []
 
     for sent, received in answered:
-
+        vendor_lookup = VendorLookup() 
+        hostname_lookup = HostnameLookup()
         device = Device(
             ip=received.psrc,
             mac=received.hwsrc,
+            vendor=vendor_lookup.identify(received.hwsrc),
+            hostname=hostname_lookup.identify(received.psrc),
         )
 
         devices.append(device)

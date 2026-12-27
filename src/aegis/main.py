@@ -81,6 +81,7 @@ def main():
 
         table.add_column("IP Address", style="green")
         table.add_column("MAC Address", style="cyan")
+        table.add_column("Vendor", style="magenta")
         table.add_column("Hostname")
         table.add_column("Status")
 
@@ -95,6 +96,7 @@ def main():
             table.add_row(
                 device["ip"],
                 device["mac"],
+                device["vendor"] or "Unknown",
                 device["hostname"] or "Unknown",
                 f"[{status_style}]{status.upper()}[/{status_style}]",
             )
